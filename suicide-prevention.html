@@ -77,7 +77,7 @@
                     <p class="sp-style-6">Explore the 18-unit curriculum covering CDC NVSS vital surveillance (2022–2024 final), predictive validity boundaries, Master Source Atlas, and epidemiological terminology.</p>
                 </div>
                 <div>
-                    <a class="btn btn-secondary" href="/education-reader" class="sp-style-7">Open Interactive Reader ↗</a>
+                    <a class="btn btn-secondary sp-style-7" href="/education-reader">Open Interactive Reader ↗</a>
                 </div>
             </div>
         </section>
@@ -114,23 +114,23 @@
         <section id="start-here" class="source-card">
             <h2>Choose the kind of help or explanation you need</h2>
             <p class="text-secondary sp-style-8">This appendix is easier to use when you start from the role or situation that fits best. These paths are for education and support routing, not diagnosis or crisis counseling.</p>
-            <div class="suicide-action-map" role="tablist" aria-label="Role-based entry paths">
-                <button role="tab" class="btn btn-secondary btn-small snf-role-btn active" data-role-path="danger_now" aria-pressed="true">I Am In Danger Now</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-role-btn" data-role-path="worried_self" aria-pressed="false">I Am Worried About Myself</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-role-btn" data-role-path="helping_someone" aria-pressed="false">I Am Helping Someone</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-role-btn" data-role-path="understand_prevention" aria-pressed="false">I Want To Understand Prevention</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-role-btn" data-role-path="need_sources" aria-pressed="false">I Need Sources</button>
+            <div class="suicide-action-map" role="group" aria-label="Role-based entry paths">
+                <button class="btn btn-secondary btn-small snf-role-btn active" data-role-path="danger_now" aria-pressed="true">I Am In Danger Now</button>
+                <button class="btn btn-secondary btn-small snf-role-btn" data-role-path="worried_self" aria-pressed="false">I Am Worried About Myself</button>
+                <button class="btn btn-secondary btn-small snf-role-btn" data-role-path="helping_someone" aria-pressed="false">I Am Helping Someone</button>
+                <button class="btn btn-secondary btn-small snf-role-btn" data-role-path="understand_prevention" aria-pressed="false">I Want To Understand Prevention</button>
+                <button class="btn btn-secondary btn-small snf-role-btn" data-role-path="need_sources" aria-pressed="false">I Need Sources</button>
             </div>
             <div id="public-role-path-display" class="suicide-info-panel" aria-live="polite"></div>
         </section>
         <section id="how-prevention-works" class="source-card">
             <h2>How Prevention Works</h2>
             <p class="text-secondary sp-style-8">Suicide prevention is not only a crisis-line topic. Official frameworks treat it as a layered problem shaped by public health, healthcare systems, community trust, and everyday support.</p>
-            <div class="suicide-action-map" role="tablist" aria-label="Prevention architecture views">
-                <button role="tab" class="btn btn-secondary btn-small snf-architecture-btn active" data-architecture="public_health" aria-pressed="true">Public Health</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-architecture-btn" data-architecture="clinical" aria-pressed="false">Clinical Care</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-architecture-btn" data-architecture="community" aria-pressed="false">Community Trust</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-architecture-btn" data-architecture="daily_life" aria-pressed="false">Daily Life</button>
+            <div class="suicide-action-map" role="group" aria-label="Prevention architecture views">
+                <button class="btn btn-secondary btn-small snf-architecture-btn active" data-architecture="public_health" aria-pressed="true">Public Health</button>
+                <button class="btn btn-secondary btn-small snf-architecture-btn" data-architecture="clinical" aria-pressed="false">Clinical Care</button>
+                <button class="btn btn-secondary btn-small snf-architecture-btn" data-architecture="community" aria-pressed="false">Community Trust</button>
+                <button class="btn btn-secondary btn-small snf-architecture-btn" data-architecture="daily_life" aria-pressed="false">Daily Life</button>
             </div>
             <div id="public-architecture-display" class="suicide-info-panel" aria-live="polite"></div>
         </section>
@@ -139,11 +139,11 @@
             <article class="source-card">
                 <h2>Scenario Navigator</h2>
                 <p class="text-secondary sp-style-9">Choose the situation that fits best. This is a navigation aid for the next support move, not a diagnosis.</p>
-                <div class="suicide-scenario-picker" role="tablist" aria-label="Public suicide prevention scenarios">
-                    <button role="tab" class="btn btn-secondary btn-small suicide-scenario-btn active" data-scenario="self_low" aria-pressed="true">I Am Struggling</button>
-                    <button role="tab" class="btn btn-secondary btn-small suicide-scenario-btn" data-scenario="supporting" aria-pressed="false">I Am Helping Someone</button>
-                    <button role="tab" class="btn btn-secondary btn-small suicide-scenario-btn" data-scenario="post_crisis" aria-pressed="false">After A Crisis</button>
-                    <button role="tab" class="btn btn-secondary btn-small suicide-scenario-btn" data-scenario="care_team" aria-pressed="false">Talking To Care Team</button>
+                <div class="suicide-scenario-picker" role="group" aria-label="Public suicide prevention scenarios">
+                    <button class="btn btn-secondary btn-small suicide-scenario-btn active" data-scenario="self_low" aria-pressed="true">I Am Struggling</button>
+                    <button class="btn btn-secondary btn-small suicide-scenario-btn" data-scenario="supporting" aria-pressed="false">I Am Helping Someone</button>
+                    <button class="btn btn-secondary btn-small suicide-scenario-btn" data-scenario="post_crisis" aria-pressed="false">After A Crisis</button>
+                    <button class="btn btn-secondary btn-small suicide-scenario-btn" data-scenario="care_team" aria-pressed="false">Talking To Care Team</button>
                 </div>
                 <div id="public-scenario-display" class="suicide-info-panel" aria-live="polite"></div>
             </article>
@@ -151,11 +151,11 @@
             <article class="source-card">
                 <h2>Settings Where Prevention Happens</h2>
                 <p class="text-secondary sp-style-9">Prevention also shows up at home, in primary care, at school or work, and in community spaces.</p>
-                <div class="suicide-setting-picker" role="tablist" aria-label="Public suicide prevention settings">
-                    <button role="tab" class="btn btn-secondary btn-small suicide-setting-btn active" data-setting="home" aria-pressed="true">Home</button>
-                    <button role="tab" class="btn btn-secondary btn-small suicide-setting-btn" data-setting="primary_care" aria-pressed="false">Primary Care</button>
-                    <button role="tab" class="btn btn-secondary btn-small suicide-setting-btn" data-setting="school_work" aria-pressed="false">School / Work</button>
-                    <button role="tab" class="btn btn-secondary btn-small suicide-setting-btn" data-setting="community" aria-pressed="false">Community</button>
+                <div class="suicide-setting-picker" role="group" aria-label="Public suicide prevention settings">
+                    <button class="btn btn-secondary btn-small suicide-setting-btn active" data-setting="home" aria-pressed="true">Home</button>
+                    <button class="btn btn-secondary btn-small suicide-setting-btn" data-setting="primary_care" aria-pressed="false">Primary Care</button>
+                    <button class="btn btn-secondary btn-small suicide-setting-btn" data-setting="school_work" aria-pressed="false">School / Work</button>
+                    <button class="btn btn-secondary btn-small suicide-setting-btn" data-setting="community" aria-pressed="false">Community</button>
                 </div>
                 <div id="public-setting-display" class="suicide-info-panel" aria-live="polite"></div>
             </article>
@@ -228,7 +228,7 @@
                         </div>
                         <div class="suicide-info-panel">
                             <strong class="sp-style-10">Avoid language like:</strong><br>
-                            sensational details, romantic framing, simple cause claims, "attention-seeking," or method-specific descriptions.
+                            sensational details, romantic framing, simple cause claims, "attention-seeking," or harmful procedural descriptions.
                         </div>
                     </div>
                 </div>
@@ -238,11 +238,11 @@
         <section id="care-transitions" class="source-card">
             <h2>Care Transitions and Aftercare</h2>
             <p class="text-secondary sp-style-8">A lot of risk is concentrated around dangerous transitions: emergency visits, discharge, shame after a terrifying night, breakups, relapse, sudden isolation, or dropping out of care. Prevention is stronger when follow-up is concrete and repeated.</p>
-            <div class="suicide-script-picker" role="tablist" aria-label="Care transition stages">
-                <button role="tab" class="btn btn-secondary btn-small snf-transition-btn active" data-transition="same_day" aria-pressed="true">Same Day</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-transition-btn" data-transition="first_72" aria-pressed="false">First 72 Hours</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-transition-btn" data-transition="week_one" aria-pressed="false">Week One</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-transition-btn" data-transition="weeks_two_four" aria-pressed="false">Weeks 2-4</button>
+            <div class="suicide-script-picker" role="group" aria-label="Care transition stages">
+                <button class="btn btn-secondary btn-small snf-transition-btn active" data-transition="same_day" aria-pressed="true">Same Day</button>
+                <button class="btn btn-secondary btn-small snf-transition-btn" data-transition="first_72" aria-pressed="false">First 72 Hours</button>
+                <button class="btn btn-secondary btn-small snf-transition-btn" data-transition="week_one" aria-pressed="false">Week One</button>
+                <button class="btn btn-secondary btn-small snf-transition-btn" data-transition="weeks_two_four" aria-pressed="false">Weeks 2-4</button>
             </div>
             <div id="public-transition-display" class="suicide-info-panel" aria-live="polite"></div>
         </section>
@@ -289,11 +289,11 @@
         <section id="supporter-scripts" class="source-card">
             <h2>Supporter Script Library</h2>
             <p class="text-secondary sp-style-8">When people get scared, they often either freeze or overtalk. Short, direct language is usually safer than trying to perform perfect wisdom. These scripts are educational examples, not a substitute for 988, emergency response, or trained clinical support.</p>
-            <div class="suicide-setting-picker" role="tablist" aria-label="Supporter script examples">
-                <button role="tab" class="btn btn-secondary btn-small snf-script-btn active" data-script="opening" aria-pressed="true">Open The Door</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-script-btn" data-script="ask_direct" aria-pressed="false">Ask Directly</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-script-btn" data-script="stay_with" aria-pressed="false">Stay With Them</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-script-btn" data-script="handoff" aria-pressed="false">Help With Handoff</button>
+            <div class="suicide-setting-picker" role="group" aria-label="Supporter script examples">
+                <button class="btn btn-secondary btn-small snf-script-btn active" data-script="opening" aria-pressed="true">Open The Door</button>
+                <button class="btn btn-secondary btn-small snf-script-btn" data-script="ask_direct" aria-pressed="false">Ask Directly</button>
+                <button class="btn btn-secondary btn-small snf-script-btn" data-script="stay_with" aria-pressed="false">Stay With Them</button>
+                <button class="btn btn-secondary btn-small snf-script-btn" data-script="handoff" aria-pressed="false">Help With Handoff</button>
             </div>
             <div id="public-script-display" class="suicide-info-panel" aria-live="polite"></div>
         </section>
@@ -357,7 +357,7 @@
                         </div>
                         <div class="suicide-info-panel">
                             <strong class="sp-style-10">Do not</strong><br>
-                            publish graphic detail, frame suicide as inevitable, glamorize the death, or imply one event fully explains it.
+                            publish explicit depiction, frame suicide as inevitable, glamorize the death, or imply one event fully explains it.
                         </div>
                         <div class="suicide-info-panel">
                             <strong class="sp-style-10">Safer wording</strong><br>
@@ -375,17 +375,17 @@
         <section id="populations" class="source-card">
             <h2>Population-Aware and Equity-Aware Prevention</h2>
             <p class="text-secondary sp-style-8">Some groups face different pressure stacks, help-seeking barriers, or care-transition risks. Public education should name that reality without flattening people into categories.</p>
-            <div class="suicide-setting-picker" role="tablist" aria-label="Population-aware prevention views">
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn active" data-population="youth" aria-pressed="true">Youth</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn" data-population="perinatal" aria-pressed="false">Perinatal</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn" data-population="veterans" aria-pressed="false">Veterans</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn" data-population="lgbtq" aria-pressed="false">LGBTQ+</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn" data-population="tribal" aria-pressed="false">Tribal / AIAN</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn" data-population="older_rural" aria-pressed="false">Older / Rural</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn" data-population="black" aria-pressed="false">Black Communities</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn" data-population="latino_immigrant" aria-pressed="false">Latino / Immigrant</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn" data-population="disability" aria-pressed="false">Disability / Neurodivergence</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-population-btn" data-population="workplace" aria-pressed="false">Work / Financial Strain</button>
+            <div class="suicide-setting-picker" role="group" aria-label="Population-aware prevention views">
+                <button class="btn btn-secondary btn-small snf-population-btn active" data-population="youth" aria-pressed="true">Youth</button>
+                <button class="btn btn-secondary btn-small snf-population-btn" data-population="perinatal" aria-pressed="false">Perinatal</button>
+                <button class="btn btn-secondary btn-small snf-population-btn" data-population="veterans" aria-pressed="false">Veterans</button>
+                <button class="btn btn-secondary btn-small snf-population-btn" data-population="lgbtq" aria-pressed="false">LGBTQ+</button>
+                <button class="btn btn-secondary btn-small snf-population-btn" data-population="tribal" aria-pressed="false">Tribal / AIAN</button>
+                <button class="btn btn-secondary btn-small snf-population-btn" data-population="older_rural" aria-pressed="false">Older / Rural</button>
+                <button class="btn btn-secondary btn-small snf-population-btn" data-population="black" aria-pressed="false">Black Communities</button>
+                <button class="btn btn-secondary btn-small snf-population-btn" data-population="latino_immigrant" aria-pressed="false">Latino / Immigrant</button>
+                <button class="btn btn-secondary btn-small snf-population-btn" data-population="disability" aria-pressed="false">Disability / Neurodivergence</button>
+                <button class="btn btn-secondary btn-small snf-population-btn" data-population="workplace" aria-pressed="false">Work / Financial Strain</button>
             </div>
             <div id="public-population-display" class="suicide-info-panel" aria-live="polite"></div>
         </section>
@@ -443,11 +443,11 @@
         <section id="community-paths" class="source-card">
             <h2>Community Support Paths</h2>
             <p class="text-secondary sp-style-8">These are not diagnostic profiles. They are teaching maps for common pressure stacks, support barriers, and more useful helper responses in a few high-impact contexts.</p>
-            <div class="suicide-setting-picker" role="tablist" aria-label="Community support path examples">
-                <button role="tab" class="btn btn-secondary btn-small snf-community-btn active" data-community="black" aria-pressed="true">Black Communities</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-community-btn" data-community="latino_immigrant" aria-pressed="false">Latino / Immigrant</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-community-btn" data-community="disability" aria-pressed="false">Disability / Neurodivergence</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-community-btn" data-community="workplace" aria-pressed="false">Work / Financial Strain</button>
+            <div class="suicide-setting-picker" role="group" aria-label="Community support path examples">
+                <button class="btn btn-secondary btn-small snf-community-btn active" data-community="black" aria-pressed="true">Black Communities</button>
+                <button class="btn btn-secondary btn-small snf-community-btn" data-community="latino_immigrant" aria-pressed="false">Latino / Immigrant</button>
+                <button class="btn btn-secondary btn-small snf-community-btn" data-community="disability" aria-pressed="false">Disability / Neurodivergence</button>
+                <button class="btn btn-secondary btn-small snf-community-btn" data-community="workplace" aria-pressed="false">Work / Financial Strain</button>
             </div>
             <div id="public-community-display" class="suicide-info-panel" aria-live="polite"></div>
         </section>
@@ -573,11 +573,11 @@
         <section id="setting-playbooks" class="source-card">
             <h2>Setting Playbooks</h2>
             <p class="text-secondary sp-style-8">Support looks different in different environments. These playbooks are not formal protocols. They are educational maps for what a safer first move, a common mistake, and a clearer escalation path can look like in each setting.</p>
-            <div class="suicide-setting-picker" role="tablist" aria-label="Setting playbooks">
-                <button role="tab" class="btn btn-secondary btn-small snf-playbook-btn active" data-playbook="home" aria-pressed="true">Home</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-playbook-btn" data-playbook="work_school" aria-pressed="false">Work / School</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-playbook-btn" data-playbook="community" aria-pressed="false">Community / Faith</button>
-                <button role="tab" class="btn btn-secondary btn-small snf-playbook-btn" data-playbook="health" aria-pressed="false">Health / Benefits</button>
+            <div class="suicide-setting-picker" role="group" aria-label="Setting playbooks">
+                <button class="btn btn-secondary btn-small snf-playbook-btn active" data-playbook="home" aria-pressed="true">Home</button>
+                <button class="btn btn-secondary btn-small snf-playbook-btn" data-playbook="work_school" aria-pressed="false">Work / School</button>
+                <button class="btn btn-secondary btn-small snf-playbook-btn" data-playbook="community" aria-pressed="false">Community / Faith</button>
+                <button class="btn btn-secondary btn-small snf-playbook-btn" data-playbook="health" aria-pressed="false">Health / Benefits</button>
             </div>
             <div id="public-playbook-display" class="suicide-info-panel" aria-live="polite"></div>
         </section>
@@ -632,8 +632,25 @@
             </details>
         </section>
 
+        <section id="atlas-compendium-bridge" class="source-card" aria-label="Depression Atlas and Suicide Compendium clinical boundary bridge">
+            <h2>Depression Cause-and-Effect Atlas &amp; Suicide Compendium Bridge</h2>
+            <p class="text-secondary sp-style-9">State Not Fate maps ten physiological and behavioral recovery silos alongside the 18-unit Suicide Prevention Compendium while keeping depressive symptom endpoints strictly separated from suicidal ideation, suicide-attempt, and mortality endpoints.</p>
+            <div class="appendix-two-col">
+                <div class="suicide-info-panel">
+                    <span class="claim-chip claim-chip-research">Mood &amp; biological floor silos</span><br><br>
+                    <strong class="sp-style-10">Circadian, somatic, metabolic, thermal &amp; MVD activation</strong><br>
+                    Morning photic alignment, sleep-adenosine regularity, physiological-sigh vagal resets, hydration/metabolic floors, and Minimum Viable Day (MVD) anchors carry clinical evidence for depressive symptom and arousal regulation, not standalone suicide-attempt prevention.
+                </div>
+                <div class="suicide-info-panel">
+                    <span class="claim-chip claim-chip-official">Attempt-outcome &amp; crisis barriers</span><br><br>
+                    <strong class="sp-style-10">Suicide-specific therapies, safety planning, caring contacts &amp; 988</strong><br>
+                    Attempt-reduction evidence belongs to suicide-focused modalities (CBT-SP, DBT, ASSIP), collaborative Stanley-Brown safety planning with follow-up, clinical post-discharge Caring Contacts, environmental access barriers, and immediate 988 or 911 crisis routing.
+                </div>
+            </div>
+        </section>
+
         <section id="sources" class="source-card">
-            <h2>Source Atlas</h2>
+            <h2>Source Backbone &amp; Atlas</h2>
             <p class="text-secondary sp-style-9">This appendix is grounded first in official guidance and major prevention frameworks, then supported by practice tools and carefully labeled research lanes.</p>
             <div class="claim-strength-row sp-style-15">
                 <span class="claim-chip claim-chip-official">Official data and guidance</span>

@@ -1,0 +1,222 @@
+{
+  "schema": "snf-depression-atlas-compendium-crosslinks-v2.0",
+  "generated_utc": "2026-12-12T21:31:31.857949+00:00",
+  "canonical_reservoir_path": "E:\\My Drive\\David Work Desk\\SNF_Knowledge_Reservoir\\engine\\snf_unified_reservoir.json",
+  "clinical_evidence_entries": 1541,
+  "ops_rows_excluded_at_query_layer": 58,
+  "depression_atlas_reviewed_modules": 114,
+  "suicide_compendium_modules_linked": 18,
+  "mvd_anchors_linked": 22,
+  "behavioral_tools_linked": 32,
+  "video_two_axis_summary": {
+    "total_video_assets_tagged": 210,
+    "by_mechanism_silo": {
+      "activation_friction": 57,
+      "circadian_photic": 55,
+      "sleep_adenosine": 22,
+      "physical_metabolic": 9,
+      "cognitive_defusion": 8,
+      "means_safety": 38,
+      "social_rhythm": 3,
+      "autonomic_somatic": 13,
+      "biological_floor_meds": 5
+    },
+    "by_endpoint_tier": {
+      "mood_function": 166,
+      "ideation_literacy": 9,
+      "attempt_prevention_evidence": 1,
+      "crisis_routing_988": 34
+    }
+  },
+  "clinical_safety_boundary": {
+    "endpoint_separation": "Mood-symptom and sleep/energy floor improvements remain strictly separated from suicide-ideation and suicide-attempt/mortality endpoints.",
+    "citation_gate": "Only claims citing verbatim Plane 02/05 primary IDs (KB-01, KB-08, ANC-*, TOOL-*, SPC-*, TRIAL-*, PMID/PMC/DOI) carry [VERIFIED]; otherwise [UNVERIFIED_LLM_CONSENSUS].",
+    "crisis_routing": "Call or text 988 (Suicide & Crisis Lifeline, 24/7, free, confidential in US & Canada) or call 911 in acute danger.",
+    "scope": "Educational systems literacy and adjunctive self-management infrastructure; never medical diagnosis, treatment, or acute crisis substitute."
+  },
+  "cross_domain_bridges": [
+    {
+      "loop_id": "L01",
+      "mechanism_silo": "circadian_photic",
+      "atlas_domains": [
+        "SCN Photic Entrainment",
+        "Morning Cortisol Awakening Curve",
+        "Phase-Delay Desynchrony"
+      ],
+      "linked_tools_and_anchors": [
+        "TOOL-CIR-001",
+        "ANC-CIR-001",
+        "KB-01"
+      ],
+      "mood_endpoint_status": "[VERIFIED] Depressive symptom reduction and circadian phase alignment via morning outdoor photic lock (KB-01, TOOL-CIR-001).",
+      "suicidality_endpoint_boundary": "[OPEN] Direct suicide-attempt or mortality reduction from standalone light therapy is unestablished.",
+      "compendium_crosslink": "Compendium Module 4 & Nocturnal Risk Fence (stabilize daytime zeitgebers; never substitute photic tools for crisis intervention).",
+      "endpoint_tier": "mood_function"
+    },
+    {
+      "loop_id": "L02",
+      "mechanism_silo": "sleep_adenosine",
+      "atlas_domains": [
+        "Sleep Homeostasis & Adenosine Debt",
+        "Nocturnal Wakefulness Window (00:00-04:00)",
+        "Triple Chronotherapy"
+      ],
+      "linked_tools_and_anchors": [
+        "TOOL-SLP-001",
+        "KB-01",
+        "KB-08"
+      ],
+      "mood_endpoint_status": "[VERIFIED] Sleep-architecture stabilization and supervised chronotherapy rapid mood response in clinical trials (KB-01, TOOL-SLP-001).",
+      "suicidality_endpoint_boundary": "[STRONG INFERENCE] Nocturnal wakefulness (00:00-04:00) correlates with attenuated executive inhibition and elevated suicidal ideation/behavior in observational cohorts (KB-08); causal standalone attempt-prevention remains [OPEN].",
+      "compendium_crosslink": "Compendium Module 6 ('Mind After Midnight' Risk Window) & Overnight 988 Safety Routing.",
+      "endpoint_tier": "ideation_literacy"
+    },
+    {
+      "loop_id": "L03",
+      "mechanism_silo": "autonomic_somatic",
+      "atlas_domains": [
+        "Vagal Tone & Cranial Nerves IX/X",
+        "Polyvagal Dorsal Shutdown vs Sympathetic Panic",
+        "Mammalian Dive Reflex"
+      ],
+      "linked_tools_and_anchors": [
+        "ANC-BED-001",
+        "ANC-SOM-001",
+        "TOOL-AUT-001",
+        "KB-01"
+      ],
+      "mood_endpoint_status": "[VERIFIED] Acute autonomic down-regulation via physiological sigh and cold-water trigeminal reset (KB-01, ANC-SOM-001, TOOL-AUT-001).",
+      "suicidality_endpoint_boundary": "[OPEN] Somatic regulation lowers acute physiological arousal to restore cognitive access to a safety plan, not standalone attempt prevention.",
+      "compendium_crosslink": "Compendium Module 9 & Stanley-Brown SPI Steps 1-2 (Warning Signs & Internal Somatic Coping).",
+      "endpoint_tier": "mood_function"
+    },
+    {
+      "loop_id": "L04",
+      "mechanism_silo": "activation_friction",
+      "atlas_domains": [
+        "Striatal Effort-Valuation Freeze",
+        "Mesolimbic Anhedonia",
+        "Minimum Viable Day (MVD) Floor"
+      ],
+      "linked_tools_and_anchors": [
+        "ANC-BED-001",
+        "TOOL-ACT-001",
+        "MVD-L0",
+        "KB-01"
+      ],
+      "mood_endpoint_status": "[VERIFIED] Graded Behavioral Activation reduces depressive symptom severity by bypassing initiation inertia with sub-threshold physical proof (KB-01, TOOL-ACT-001).",
+      "suicidality_endpoint_boundary": "[STRONG INFERENCE] Floor-win proof counters helplessness predictions, while severe suicidal intent requires dedicated suicide-focused care (KB-08).",
+      "compendium_crosslink": "Compendium Module 3 (Action Before Motivation vs Acute Crisis Triage Threshold).",
+      "endpoint_tier": "mood_function"
+    },
+    {
+      "loop_id": "L05",
+      "mechanism_silo": "physical_metabolic",
+      "atlas_domains": [
+        "Mitochondrial Bioenergetics",
+        "Neuroinflammation & Cytokine Sickness Behavior",
+        "Gut-Brain Metabolic Signaling"
+      ],
+      "linked_tools_and_anchors": [
+        "TOOL-MET-001",
+        "ANC-MET-001",
+        "KB-01"
+      ],
+      "mood_endpoint_status": "[VERIFIED] Hydration, electrolyte/glycemic floor, and low-friction movement support metabolic substrate in depressive fatigue (KB-01, TOOL-MET-001).",
+      "suicidality_endpoint_boundary": "[HYPOTHESIS] Inflammatory biomarker associations with suicidal behavior remain active translational research, not standalone clinical screeners.",
+      "compendium_crosslink": "Compendium Module 5 (Biological Vulnerability vs Non-Moral Hardware Framing).",
+      "endpoint_tier": "mood_function"
+    },
+    {
+      "loop_id": "L06",
+      "mechanism_silo": "cognitive_defusion",
+      "atlas_domains": [
+        "Brain's Broken Effort/Future Calculator",
+        "DMN Rumination Loop",
+        "State-Not-Fate Linguistic Defusion"
+      ],
+      "linked_tools_and_anchors": [
+        "TOOL-COG-003",
+        "KB-01",
+        "KB-08"
+      ],
+      "mood_endpoint_status": "[VERIFIED] Cognitive defusion and non-moral hardware attribution reduce shame-amplified rumination (KB-01, TOOL-COG-003).",
+      "suicidality_endpoint_boundary": "[VERIFIED] Suicide-specific psychotherapies (CBT-SP, DBT, ASSIP) demonstrate repeat suicide-attempt reduction in RCTs/meta-analyses (KB-08, PMID:38219553), distinct from general cognitive reframing.",
+      "compendium_crosslink": "Compendium Modules 1, 7 & 11 (IMV/3ST Entrapment Defusion & CBT-SP / ASSIP Evidence Matrix).",
+      "endpoint_tier": "ideation_literacy"
+    },
+    {
+      "loop_id": "L07",
+      "mechanism_silo": "social_rhythm",
+      "atlas_domains": [
+        "Thwarted Belongingness & Perceived Burdensomeness",
+        "Social Baseline Co-Regulation",
+        "Zero-Expectation Micro-Outreach"
+      ],
+      "linked_tools_and_anchors": [
+        "ANC-SOC-001",
+        "TOOL-SOC-001",
+        "KB-08"
+      ],
+      "mood_endpoint_status": "[STRONG INFERENCE] Social zeitgeber stabilization and low-demand body doubling buffer isolation-driven mood collapse.",
+      "suicidality_endpoint_boundary": "[VERIFIED] Structured clinical post-discharge Caring Contacts (Motto/Luxton trials in KB-08) show protective suicidality signals; informal peer pings remain adjunctive [HYPOTHESIS].",
+      "compendium_crosslink": "Compendium Modules 12 & 16 (Stanley-Brown SPI Steps 3-4 Social Distraction/Help & Post-Discharge Caring Contacts).",
+      "endpoint_tier": "attempt_prevention_evidence"
+    },
+    {
+      "loop_id": "L08",
+      "mechanism_silo": "thermal_adjunct",
+      "atlas_domains": [
+        "Thermoregulatory Afferent Signaling",
+        "Whole-Body Hyperthermia / Warm Bath Phase Shift",
+        "Brief Peripheral Cold Shock"
+      ],
+      "linked_tools_and_anchors": [
+        "TOOL-THM-001",
+        "KB-01"
+      ],
+      "mood_endpoint_status": "[STRONG INFERENCE] Controlled thermal adjuncts support evening core-body cooling for sleep onset and brief sensory grounding (KB-01, TOOL-THM-001).",
+      "suicidality_endpoint_boundary": "[OPEN] Zero direct suicide-attempt or mortality outcome evidence; strictly an optional comfort/arousal-modulation adjunct.",
+      "compendium_crosslink": "Compendium Module 9 Boundary Box (What Somatic/Thermal Adjuncts Can and Cannot Do in Crisis).",
+      "endpoint_tier": "mood_function"
+    },
+    {
+      "loop_id": "L09",
+      "mechanism_silo": "biological_floor_meds",
+      "atlas_domains": [
+        "Pharmacotherapy Adherence & Prescriber Collaboration",
+        "Rapid-Acting Neuromodulation Literacy (TMS / Ketamine)",
+        "Priority Population Nuance (Autism, Perinatal, Veterans, Older Adults)"
+      ],
+      "linked_tools_and_anchors": [
+        "TOOL-BIO-001",
+        "KB-01",
+        "KB-08",
+        "DOI:10.1001/jamanetworkopen.2025.3721"
+      ],
+      "mood_endpoint_status": "[VERIFIED] Evidence-based pharmacotherapy and neuromodulation restore neurobiological floor under licensed clinician care (KB-01, TOOL-BIO-001).",
+      "suicidality_endpoint_boundary": "[VERIFIED] Separate rapid short-horizon ideation shifts (e.g. ketamine/esketamine; overstated SAINT TMS suicide claims quarantined) from long-term attempt/mortality evidence (lithium/clozapine in specific diagnoses; outpatient Zero Suicide model KB-08, DOI:10.1001/jamanetworkopen.2025.3721).",
+      "compendium_crosslink": "Compendium Modules 13, 14 & 17 (Clinical Treatments, Screener Limits in Neurodivergence/Camouflaging, and Prescriber Continuity).",
+      "endpoint_tier": "attempt_prevention_evidence"
+    },
+    {
+      "loop_id": "L10",
+      "mechanism_silo": "means_safety",
+      "atlas_domains": [
+        "Impulse-Peak Temporal Transience",
+        "Environmental Time-and-Distance Access Friction",
+        "Papageno Safe-Messaging & 988/911 Crisis Routing"
+      ],
+      "linked_tools_and_anchors": [
+        "KB-08",
+        "SPC-20260814-04",
+        "FLAG-S4",
+        "PMID:38219553"
+      ],
+      "mood_endpoint_status": "Dedicated acute life-safety and population mortality barrier (not a general mood-tracking lever).",
+      "suicidality_endpoint_boundary": "[VERIFIED] Lethal-means safety counseling/environmental barriers and Stanley-Brown Safety Planning Intervention + structured follow-up reduce suicidal behavior/mortality (KB-08, SPC-20260814-04, PMID:38219553); arbitrary self-timed crisis countdown timers remain [OPEN / UNVALIDATED] (FLAG-S4).",
+      "compendium_crosslink": "Compendium Modules 2, 8, 10, 15 & 18 (Stanley-Brown SPI Step 6 Means Safety, Werther vs Papageno Safe Messaging, and Immediate 988 / 911 Crisis Care).",
+      "endpoint_tier": "crisis_routing_988"
+    }
+  ]
+}
