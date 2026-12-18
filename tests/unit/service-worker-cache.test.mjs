@@ -9,12 +9,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 test('service worker is network-first for HTML, app.js, and index.css, with offline fallback', () => {
   const sw = readFileSync(join(root, 'service-worker.js'), 'utf8');
 
-  assert.match(sw, /state-not-fate-cache-v15/);
+  assert.match(sw, /state-not-fate-cache-v16/);
   assert.match(sw, /function isCoreShellRequest/);
   assert.match(sw, /request\.mode === 'navigate'/);
   assert.match(sw, /path\.endsWith\('\/app\.js'\)/);
   assert.match(sw, /path\.endsWith\('\/index\.css'\)/);
   assert.match(sw, /essays\.html/);
+  assert.match(sw, /depression-atlas\.html/);
   assert.match(sw, /caches\.match\('\.\/index\.html'\)/);
   assert.doesNotMatch(
     sw,
