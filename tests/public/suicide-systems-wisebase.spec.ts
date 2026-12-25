@@ -42,7 +42,7 @@ test.describe('Systems & Hope Repair Wisebase Integration', () => {
     // Verify Systems subpanel is visible
     const systemsPanel = page.locator('#sp-panel-systems');
     await expect(systemsPanel).toBeVisible();
-    await expect(systemsPanel).toContainText('Systems Theory & Hope Repair');
+    await expect(systemsPanel).toContainText('Systems Theory & Agency Repair');
     await expect(systemsPanel).toContainText('🔄 The Depressive Feedback Loop');
     
     // Verify SVG is present

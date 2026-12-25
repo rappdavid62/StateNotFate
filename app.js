@@ -135,8 +135,8 @@ const COMPANION_QUESTION_TREE = {
     "q18_a": { text: "What recent changes in your life might be affecting your response to positive events?", next: {'default': 'q19'} },
     "q19": { text: "I have trouble imagining enjoying the future.", next: {'0': 'q20', '1': 'q20', '2': 'q19_a', '3': 'q19_a', '4': 'q19_a', 'default': 'q20'} },
     "q19_a": { text: "What specific future events feel most difficult for you to envision enjoying?", next: {'default': 'q20'} },
-    "q20": { text: "I feel hopeless about meaningful change.", next: {'0': 'q21', '1': 'q21', '2': 'q20_a', '3': 'q20_a', '4': 'q20_a', 'default': 'q21'} },
-    "q20_a": { text: "What specific past experiences contribute most to your sense of hopelessness about change?", next: {'default': 'q21'} },
+    "q20": { text: "I feel stuck and doubt meaningful change.", next: {'0': 'q21', '1': 'q21', '2': 'q20_a', '3': 'q20_a', '4': 'q20_a', 'default': 'q21'} },
+    "q20_a": { text: "What specific past experiences contribute most to your sense that change is unlikely?", next: {'default': 'q21'} },
     "q21": { text: "I feel emotionally numb more than simply tired.", next: {'0': 'q22', '1': 'q22', '2': 'q21_a', '3': 'q21_a', '4': 'q21_a', 'default': 'q22'} },
     "q21_a": { text: "What situations trigger your emotional numbness most frequently?", next: {'default': 'q22'} },
     "q22": { text: "I feel grief-like heaviness without clear relief.", next: {'0': 'q23', '1': 'q23', '2': 'q22_a', '3': 'q22_a', '4': 'q22_a', 'default': 'q23'} },
@@ -421,7 +421,7 @@ const COMPANION_QUESTION_TREE = {
 
         const PHQ9_QUESTIONS = [
             "Little interest or pleasure in doing things.",
-            "Feeling down, depressed, or hopeless.",
+            "Feeling down, depressed, or discouraged.",
             "Trouble falling or staying asleep, or sleeping too much.",
             "Feeling tired or having little energy.",
             "Poor appetite or overeating.",
@@ -1567,7 +1567,7 @@ const COMPANION_QUESTION_TREE = {
             
             const isPossibilityCollapse = state.futureNarrowing === "none";
             if (isPossibilityCollapse) {
-                warning.innerHTML = `<strong>Possibility Collapse active:</strong> Plan scaled down to protect self-trust. The goal is not hope; it is one proof action. <em>If you feel unsafe or in danger, please open the Crisis Safe Box or text/call 988.</em>`;
+                warning.innerHTML = `<strong>Possibility Collapse active:</strong> Plan scaled down to protect self-trust. The goal is not inspiration; it is one proof action. <em>If you feel unsafe or in danger, please open the Crisis Safe Box or text/call 988.</em>`;
                 warning.classList.remove("hidden");
             } else if (energy === "collapse") {
                 warning.innerHTML = `<strong>Protect the Floor:</strong> You are in collapse mode. Standard goals are disabled to eliminate shame. Complete only these three floor anchors to protect your self-trust.`;
@@ -2453,33 +2453,28 @@ const COMPANION_QUESTION_TREE = {
             let resources = [];
             if (country === "us") {
                 resources = [
-                    { name: "Suicide & Crisis Lifeline", details: "Call/Text 988" },
-                    { name: "Crisis Text Line", details: "Text HOME to 741741" },
-                    { name: "The Trevor Project (LGBTQ)", details: "Call 866-488-7386 or Text START to 678-678" },
-                    { name: "Veterans Crisis Line", details: "Call 988, Press 1 or Text 838255" }
+                    { name: "Suicide & Crisis Lifeline", details: "Call or Text 988" },
+                    { name: "Emergency Services", details: "Call 911" }
                 ];
             } else if (country === "ca") {
                 resources = [
-                    { name: "Suicide Crisis Helpline", details: "Call/Text 988" },
-                    { name: "Kids Help Phone (Youth)", details: "Call 1-800-668-6868 or Text CONNECT to 686868" },
-                    { name: "Hope for Wellness (Indigenous)", details: "Call 1-855-242-3310" }
+                    { name: "Suicide Crisis Helpline", details: "Call or Text 988" },
+                    { name: "Emergency Services", details: "Call 911" }
                 ];
             } else if (country === "uk") {
                 resources = [
-                    { name: "Samaritans helpline", details: "Call 116 123" },
-                    { name: "Shout Crisis Text Line", details: "Text SHOUT to 85258" },
-                    { name: "SANEline (Mental Health Support)", details: "Call 0300 304 7000" }
+                    { name: "Local Emergency Services", details: "Call local emergency services" },
+                    { name: "U.S. & Canada Lifeline", details: "Call or Text 988 (if in U.S./Canada)" }
                 ];
             } else if (country === "au") {
                 resources = [
-                    { name: "Lifeline Australia", details: "Call 13 11 14" },
-                    { name: "Beyond Blue", details: "Call 1300 22 4636" },
-                    { name: "Kids Helpline (5-25 yr)", details: "Call 1800 55 1800" }
+                    { name: "Local Emergency Services", details: "Call local emergency services" },
+                    { name: "U.S. & Canada Lifeline", details: "Call or Text 988 (if in U.S./Canada)" }
                 ];
             } else {
                 resources = [
-                    { name: "Befrienders Worldwide", details: "Find local lifelines at befrienders.org" },
-                    { name: "International Association for Suicide Prevention", details: "Find crisis centers at iasp.info" }
+                    { name: "Local Emergency Services", details: "Call local emergency services (911 in U.S./Canada)" },
+                    { name: "U.S. & Canada Lifeline", details: "Call or Text 988 (if in U.S./Canada)" }
                 ];
             }
 
@@ -2643,7 +2638,7 @@ const COMPANION_QUESTION_TREE = {
             }
             
             md += `- **Last Check-in distress:** ${latestDistress}\n`;
-            md += `- **Hope Level:** Level ${state.currentHopeLevel} (${state.hopeProgress}% progression)\n`;
+            md += `- **Agency Level:** Level ${state.currentHopeLevel} (${state.hopeProgress}% progression)\n`;
             md += `- **MVD Completion Count:** ${state.history ? state.history.filter(h => h.floorCompleted).length : 0} days\n\n`;
             
             md += `## 🛠️ Collaborative Safety Plan\n`;
@@ -3231,7 +3226,7 @@ const COMPANION_QUESTION_TREE = {
             let markdown = `## SYSTEM STATUS REPORT & PROGRESS BRIEF\n`;
             markdown += `*Generated offline, privately, on State, Not Fate OS.*\n\n`;
             markdown += `### 📈 Executive Recovery Summary\n`;
-            markdown += `- **Current Hope Level:** Level ${state.currentHopeLevel} (${state.hopeProgress}%)\n`;
+            markdown += `- **Current Agency Level:** Level ${state.currentHopeLevel} (${state.hopeProgress}%)\n`;
             markdown += `- **Active Roadmap Stage:** Layer ${state.currentLayer} (${ROADMAP_LAYERS[state.currentLayer].title})\n`;
             markdown += `- **Cumulative Floor Wins:** ${totalFloorWins} successful MVD Days\n`;
             markdown += `- **Calculated Resilience Rate:** ${statsResilience} (miss-to-restart recovery factor)\n`;
@@ -3714,8 +3709,8 @@ const COMPANION_QUESTION_TREE = {
             { name: "02_Front_End_Questionnaire-1.md", type: "md", size: "7.9 KB", desc: "Guide to the intake forms and diagnostic metrics." },
             { name: "03_Depression_Project_Outline-1.md", type: "md", size: "11.1 KB", desc: "Operational outline documenting the startup damage and initiation models." },
             { name: "03_Front_End_Intake_Guide-1.md", type: "md", size: "9.5 KB", desc: "Companion manual for the onboarding and interpreting answers." },
-            { name: "04_Hope_and_Activation_Start-2.md", type: "md", size: "5.5 KB", desc: "Hope activation protocols and starter steps." },
-            { name: "04_Hope_System_Front_End-1.md", type: "md", size: "5.1 KB", desc: "Detailed blueprint explaining the proof-based hope sequence." },
+            { name: "04_Hope_and_Activation_Start-2.md", type: "md", size: "5.5 KB", desc: "Activation protocols and starter steps." },
+            { name: "04_Hope_System_Front_End-1.md", type: "md", size: "5.1 KB", desc: "Detailed blueprint explaining the proof-based agency sequence." },
             { name: "five_year_depression_years_and_worksheets_2026_v1.md", type: "md", size: "14.2 KB", desc: "Historical worksheet mapping five years of depression state vs. external stressors." },
             { name: "legitimate_preamble_and_150_item_intake.md", type: "md", size: "22.3 KB", desc: "The definitive 150-item intake questionnaire assessing core function." },
             // Media tracks
@@ -3727,7 +3722,7 @@ const COMPANION_QUESTION_TREE = {
             { name: "The_Depression_Project.mp4", type: "video", size: "58.7 MB", desc: "Outlines the primary patterns and dynamic checklist energy downscaling triggers." },
             { name: "Depression_is_a_mechanical_system_failure.m4a", type: "audio", size: "40.8 MB", desc: "Audio podcast covering the mechanical models, light signals, and baseline wins." },
             { name: "Developing_a_Trial_Community_Outreach_Action_Plan.mp4", type: "video", size: "33.9 MB", desc: "Visual blueprint for setting up community review groups and guideline alignments." },
-            { name: "Why_recovery_requires_proof_not_inspiration.m4a", type: "audio", size: "44.7 MB", desc: "Audio guide showing how action creates proof, which builds biological hope." },
+            { name: "Why_recovery_requires_proof_not_inspiration.m4a", type: "audio", size: "44.7 MB", desc: "Audio guide showing how action creates proof, which builds biological agency." },
             { name: "The_Mechanics_of_State_vs.mp4", type: "video", size: "46.5 MB", desc: "Expanded video guide explaining the mechanics of state vs fate models." },
             { name: "6_minute_synopsis.mp4", type: "video", size: "33.8 MB", desc: "Quick 6-minute synopsis explaining the core main frame mechanics." }
         ];
@@ -3783,7 +3778,7 @@ const COMPANION_QUESTION_TREE = {
                 entries.push({
                     type: "Gratitude Log",
                     date: item.date,
-                    content: `<strong>relief wins:</strong> "${item.relief}" <br><strong>hopes:</strong> "${item.possibility}"`,
+                    content: `<strong>relief wins:</strong> "${item.relief}" <br><strong>possibilities:</strong> "${item.possibility}"`,
                     color: "var(--accent-teal)",
                     rawIdx: idx,
                     removeFn: `removeGratitudeEntry`
@@ -4489,7 +4484,7 @@ const COMPANION_QUESTION_TREE = {
                 return "You missed. That is data, not a verdict. Restart with one floor anchor.";
             }
             if (state.futureNarrowing === "none") {
-                return "If no future feels believable, lower the task. The goal is not hope. The goal is one proof action.";
+                return "If no future feels believable, lower the task. The goal is not inspiration. The goal is one proof action.";
             }
             const map = {
                 high: 'Full capacity. Run your anchors, then stop before it turns into punishment.',
@@ -4535,7 +4530,7 @@ const COMPANION_QUESTION_TREE = {
                 return "You missed. That is data, not a verdict. Restart with one floor anchor.";
             }
             if (state.futureNarrowing === "none") {
-                return "If no future feels believable, lower the task. The goal is not hope. The goal is one proof action.";
+                return "If no future feels believable, lower the task. The goal is not inspiration. The goal is one proof action.";
             }
             if (!state.polaris.profile.companionSkin) return defaultMsg;
             return polarisLocalLine('presence');
@@ -5036,7 +5031,7 @@ const COMPANION_QUESTION_TREE = {
                 { title: "Friction & Admin", range: [91, 105], text: "Your environment and lack of structure are accomplices to collapse. Focus on reducing visual clutter and friction." },
                 { title: "Social Shrinkage", range: [106, 120], text: "Shame is making you harder to reach. You need low-pressure human contact, even if you feel like a burden." },
                 { title: "Treatment Fit", range: [121, 135], text: "Your current treatment approach may not fit your real life or has severe side-effect tradeoffs." },
-                { title: "Hope Signal", range: [136, 150], text: "You are discounting small corrective actions. We need a minimum viable day plan that guarantees small wins." }
+                { title: "Payoff Signal", range: [136, 150], text: "You are discounting small corrective actions. We need a minimum viable day plan that guarantees small wins." }
             ];
 
             const insights = [];
@@ -5876,7 +5871,7 @@ const COMPANION_QUESTION_TREE = {
                 narrativeList.push("- No logs registered yet. Complete daily checklist items to generate narrative proofs.");
             }
             
-            const md = `# Polaris 2.0 Recovery Audit & Co-Pilot Sync\nAnonymized progress tracker generated on ${new Date().toISOString().slice(0, 10)}.\n\n## 1. System Metrics\n- **Dominant Functional Pattern**: ${state.dominantPattern || 'Rhythm Collapse'}\n- **Current Hope Level**: Level ${state.currentHopeLevel || 1}\n- **Resilience Rating**: ${resRate} (Restart success rate)\n- **Verified Streak Restarts**: ${restarts}\n- **Total Tracked Days**: ${totalLogs} days\n- **Low Energy / Collapse Days Managed**: ${lowEnergyLogs} days\n- **Future Narrowing**: ${state.polaris.futureNarrowingActive ? 'ACTIVE (Horizon compressed)' : 'INACTIVE'}\n- **Choice Overload Interventions**: ${state.polaris.possibilityCollapseInterventions || 0}\n- **Startup Drag Timer Count**: ${(state.polaris.startupDragHistory || []).length}\n- **Rumination Breakers Reset**: ${state.polaris.ruminationStopLossCount || 0}\n\n## 2. PHQ-9 Depressive Severity Trend\n${phqTrend}\n\n## 3. Narrative Verification Proofs\n${narrativeList.join("\n")}\n\n## 4. Substrate & Floor Configuration\n- **Morning Wake Target**: Wake on workdays by 7:30am (Circadian Lock)\n- **Active Anchors Count**: ${Math.max(3, state.userAnchors.length)} target anchors\n- **MVD Tasks**:\n  1. ${state.mvd[0]}\n  2. ${state.mvd[1]}\n  3. ${state.mvd[2]}\n\n---\n*Anonymity Statement: This report contains no personal identifiers (name, email, IP) and is formatted for copy-paste sharing into vaults (e.g., Obsidian, Grok, therapist session notebooks).*`;
+            const md = `# Polaris 2.0 Recovery Audit & Co-Pilot Sync\nAnonymized progress tracker generated on ${new Date().toISOString().slice(0, 10)}.\n\n## 1. System Metrics\n- **Dominant Functional Pattern**: ${state.dominantPattern || 'Rhythm Collapse'}\n- **Current Agency Level**: Level ${state.currentHopeLevel || 1}\n- **Resilience Rating**: ${resRate} (Restart success rate)\n- **Verified Streak Restarts**: ${restarts}\n- **Total Tracked Days**: ${totalLogs} days\n- **Low Energy / Collapse Days Managed**: ${lowEnergyLogs} days\n- **Future Narrowing**: ${state.polaris.futureNarrowingActive ? 'ACTIVE (Horizon compressed)' : 'INACTIVE'}\n- **Choice Overload Interventions**: ${state.polaris.possibilityCollapseInterventions || 0}\n- **Startup Drag Timer Count**: ${(state.polaris.startupDragHistory || []).length}\n- **Rumination Breakers Reset**: ${state.polaris.ruminationStopLossCount || 0}\n\n## 2. PHQ-9 Depressive Severity Trend\n${phqTrend}\n\n## 3. Narrative Verification Proofs\n${narrativeList.join("\n")}\n\n## 4. Substrate & Floor Configuration\n- **Morning Wake Target**: Wake on workdays by 7:30am (Circadian Lock)\n- **Active Anchors Count**: ${Math.max(3, state.userAnchors.length)} target anchors\n- **MVD Tasks**:\n  1. ${state.mvd[0]}\n  2. ${state.mvd[1]}\n  3. ${state.mvd[2]}\n\n---\n*Anonymity Statement: This report contains no personal identifiers (name, email, IP) and is formatted for copy-paste sharing into vaults (e.g., Obsidian, Grok, therapist session notebooks).*`;
 
             navigator.clipboard.writeText(md).then(() => {
                 showToast("📋 Anonymized Audit copied to clipboard successfully!", "success");
@@ -7378,7 +7373,7 @@ const COMPANION_QUESTION_TREE = {
                 title: "Warning signs are building over hours or days",
                 summary: "Assume support needs to move closer before the situation becomes acute.",
                 steps: [
-                    "Name the warning signs plainly: sleep drift, withdrawal, hopelessness, agitation, substance use, or shutting down.",
+                    "Name the warning signs plainly: sleep drift, withdrawal, severe discouragement, agitation, substance use, or shutting down.",
                     "Tell one trusted person that your state is tightening and that you need more contact.",
                     "Reduce danger, simplify the day, and consider professional follow-up instead of waiting for certainty."
                 ]
@@ -7464,7 +7459,7 @@ const COMPANION_QUESTION_TREE = {
                 bullets: [
                     "Keep contact pathways obvious: who to text, who to call, and what phrase means 'stay with me now.'",
                     "Reduce isolation and lower access to danger during high-risk periods.",
-                    "Treat sleep collapse, disappearance, rage, and sudden hopelessness as support signals, not attitude problems."
+                    "Treat sleep collapse, disappearance, rage, and sudden severe discouragement as support signals, not attitude problems."
                 ]
             },
             primary_care: {
@@ -7997,7 +7992,7 @@ const COMPANION_QUESTION_TREE = {
                 importance: 90,
                 influence: 90,
                 riskAlert: false,
-                description: "Explicitly structures warning signs (agitation, hopelessness, withdrawal, sleep, and shame) according to public-health models."
+                description: "Explicitly structures warning signs (agitation, severe discouragement, withdrawal, sleep, and shame) according to public-health models."
             },
             {
                 rank: 7,

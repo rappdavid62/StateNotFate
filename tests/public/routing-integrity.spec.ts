@@ -41,7 +41,7 @@ test.describe('Routing Integrity & Deep Linking', () => {
     // Verify that we are on the suicide prevention page and the systems subtab is open
     const systemsPanel = page.locator('#sp-panel-systems');
     await expect(systemsPanel).toBeVisible();
-    await expect(systemsPanel).toContainText('Systems Theory & Hope Repair');
+    await expect(systemsPanel).toContainText('Systems Theory & Agency Repair');
   });
 
   test('Should update hash when tab button is clicked @critical', async ({ page }) => {
