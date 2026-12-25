@@ -19,6 +19,9 @@ def payload() -> dict:
 
 def workspace(p: dict) -> Path:
     roots = p.get("workspace_roots") or []
+    for r in roots:
+        if "StateNotFate" in str(r):
+            return Path(str(r).strip('"')).resolve()
     raw = roots[0] if roots else p.get("cwd") or os.getenv("CURSOR_PROJECT_DIR") or os.getcwd()
     return Path(str(raw).strip('"')).resolve()
 
@@ -33,7 +36,7 @@ def main():
     ws = workspace(p)
     top = Path(git(ws, "rev-parse", "--show-toplevel")).resolve()
     origin = git(top, "remote", "get-url", "origin")
-    trusted = re.fullmatch(r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)rappdavid62/StateNotFate(?:\.git)?/?", origin, re.I)
+    trusted = re.fullmatch(r"(?:https://(?:[^@\n]+@)?github\.com/|git@github\.com:|ssh://git@github\.com/)rappdavid62/StateNotFate(?:\.git)?/?", origin, re.I)
     root_ok = ws == top and bool(trusted) and (os.name != "nt" or top == ROOT.resolve())
     if not root_ok:
         if event == "sessionStart":

@@ -1,0 +1,24 @@
+---
+description: Rules to maximize agent productivity, optimize token usage (reduced token base), and execute PR lifecycles faster and more accurately using plan-first methodologies.
+alwaysApply: true
+---
+
+# Agent Productivity & Token Efficiency (Plan-First)
+
+Enforce strict habits to maximize agent efficiency, reduce token usage, and accelerate pull request processing accurately.
+
+## 1. Plan-First Execution (Executing Plans)
+- **Always plan before coding:** For any non-trivial task, formulate a written plan or use the `TodoWrite` tool to structure high-level steps. This aligns with the `/executing-plans` skill.
+- **Execute step-by-step:** Walk through each task sequentially, verify after each change, and do not make bulk blind edits.
+- **Fail fast, ask early:** Stop immediately if an instruction is ambiguous or a verification check repeatedly fails. Don't guess.
+
+## 2. Reduced Token Base (Token Efficiency)
+- **Targeted Reading:** Do not read entire long files. Use `Grep` to find specific keywords, and read files with line offsets (`offset` and `limit`) to avoid dragging huge files into context.
+- **No Narration:** Do not output text describing what a tool call does before making it (e.g. do not say "Let's read the file..." or "I will now search..."). Keep the conversation focused purely on facts and solutions.
+- **Clean Code:** Write high-quality, concise code. Do not write redundant or obvious comments (e.g. "// Import react" or "// Define variables"). Keep comments focused only on non-obvious intent.
+
+## 3. Fast and Accurate PR Lifecycle
+- **Branch Naming:** Create feature branches off `SNF` following the exact template: `CursAge/<descriptive-name>-1849` (all lowercase, ending in `-1849`).
+- **Local Verification:** Before pushing, always run `npm run health` and tests (`npm test` or `npm run test:public`) to verify correctness.
+- **Manage PRs Programmatically:** Always use the `ManagePullRequest` tool to create or update PRs, set review statuses, or post comments. Never guess PR URLs or use raw CLI commands for write operations.
+- **Update PRs regularly:** Push changes as a commit and update the PR title/description dynamically at the end of every turn if changes are made.
