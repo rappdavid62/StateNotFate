@@ -52,7 +52,19 @@ test.describe('Suicide Prevention Interactive Features', () => {
     await anchorInput.fill('Charlie (555-0300)');
     await page.click('#btn-sp-save-support-map');
 
-    // Verify toast confirmation or state save
+    // Wait for local persistence before reload (avoids Node 24 save/reload race).
+    await expect.poll(async () => {
+      return page.evaluate(() => {
+        try {
+          const raw = localStorage.getItem('state_not_fate_state');
+          if (!raw) return '';
+          return JSON.parse(raw).supportMap?.anchorPerson || '';
+        } catch {
+          return '';
+        }
+      });
+    }).toBe('Charlie (555-0300)');
+
     // Reload and check it persists
     await page.goto('/');
     await page.click('button[data-tab="suicideprevention"]');
