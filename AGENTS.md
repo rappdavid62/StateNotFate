@@ -26,6 +26,24 @@ This repository is a static PWA / public website for the State Not Fate recovery
 - Use `npm test` and `npm run test:public` to validate changes with Playwright. On Windows PowerShell, prefer `npm.cmd test` and `npm.cmd run test:public`.
 - Use `npm run serve` to run the local static server before verifying UI changes in a browser. On Windows PowerShell, prefer `npm.cmd run serve`.
 
+## Agent Productivity & Token Efficiency (Plan-First & Executing-Plans)
+
+To optimize developer speed, maintain high-quality work, and drastically reduce token usage, any State Not Fate agent MUST follow these practices:
+
+1. **Plan-First Execution (`executing-plans`):**
+   - For all multi-step, complex, or non-trivial tasks, the agent MUST write out a concise, sequential implementation plan before making edits. Use high-level todos via the `TodoWrite` tool or as a written plan, then execute tasks one by one with verification steps. This corresponds to the workflow in `/executing-plans` / `~/.cursor/plugins/cache/cursor-public/684/d884ae04edebef577e82ff7c4e143debd0bbec99/skills/executing-plans/SKILL.md`.
+
+2. **Reduced Token Base (Token Efficiency):**
+   - **Targeted Reading:** NEVER read large codebase files fully if you only need a specific section or line. Use the `Grep` tool to search first, and use `Read` with specific line limits/offsets whenever possible.
+   - **Minimalist Communication:** Keep response messages extremely concise, factual, and direct. Avoid conversational pleasantries, unnecessary narration of planned or executed tool calls (e.g., "I will now search the files..."), and redundant details.
+   - **Clean Code & Comments:** Write minimal, precise code edits. NEVER add comments that merely narrate what the code does or repeat obvious logic. Avoid explanatory comments inside the code.
+
+3. **Accurate & Fast PR Lifecycle Management:**
+   - **Isolated Branches:** Create descriptive feature branches off `SNF` matching the `CursAge/<descriptive-name>-1849` naming convention (all lowercase, ending in `-1849`).
+   - **Pre-Push Verification:** Always run `npm run health` and local unit/public tests (`npm test` / `npm run test:public`) to verify correctness BEFORE pushing changes. Fix any failures or linter errors locally.
+   - **Manage PRs programmatically:** Use the `ManagePullRequest` tool exclusively for all PR operations (creating, updating, adding reviewers/labels). Do NOT guess PR URLs or use raw CLI commands for PR writing.
+   - **Continuous Ownership:** Keep ownership of the PR until it is fully ready to merge, addressing CI failures, fixing reviews, and updating status promptly.
+
 ## File Delivery Rule (Hard Constraint)
 
 Never treat a private sandbox, container, home directory, temporary directory, or internal runtime path as the final delivery location for a file I am expected to read, download, edit, reuse, share, or keep. Temporary internal storage is allowed during processing, but the finished artifact must be copied, exported, attached, or saved somewhere actually accessible to me, with a usable link or path. If no user-accessible destination is available, say so explicitly rather than claiming the file was delivered.
