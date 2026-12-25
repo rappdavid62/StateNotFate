@@ -2091,7 +2091,40 @@ const COMPANION_QUESTION_TREE = {
                     </div>
                 `;
                 container.appendChild(item);
+                appendRoadmapLayerDetails(item, layer, activeLayer);
             });
+        }
+
+        // Recovery Roadmap detail panel (Layers 0-9). Data: recovery-roadmap-data.js.
+        // Adds goal, anchors, tracking and labeled evidence notes under each timeline card.
+        function appendRoadmapLayerDetails(item, layer, activeLayer) {
+            const details = window.SNF_ROADMAP_DETAILS;
+            if (!details || !Array.isArray(details.layers)) return;
+            const info = details.layers.find(d => d.num === layer.num);
+            const card = item.querySelector(".timeline-content-card");
+            if (!info || !card) return;
+
+            const esc = (v) => String(v == null ? "" : v)
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            const li = (arr) => (arr || []).map(t => `<li>${esc(t)}</li>`).join("");
+            const ev = (arr) => (arr || []).map(e => `<li><strong>[${esc(e.label)}]</strong> ${esc(e.text)}</li>`).join("");
+
+            const panel = document.createElement("details");
+            panel.className = "timeline-layer-details";
+            panel.open = layer.num === activeLayer;
+            panel.style.cssText = "margin-top:0.5rem; font-size:0.82rem;";
+            panel.innerHTML = `
+                <summary style="cursor:pointer; font-weight:600;">Layer ${layer.num} details</summary>
+                <div style="margin-top:0.4rem;">
+                    <div><strong>Goal:</strong> ${esc(info.goal)}</div>
+                    <div style="margin-top:0.3rem;"><strong>Practical anchors:</strong><ul style="margin:0.2rem 0 0.2rem 1.1rem;">${li(info.anchors)}</ul></div>
+                    <div style="margin-top:0.3rem;"><strong>Tracking:</strong> ${esc(info.tracking)}</div>
+                    <div style="margin-top:0.3rem;"><strong>Evidence notes:</strong><ul style="margin:0.2rem 0 0.2rem 1.1rem;">${ev(info.evidence)}</ul></div>
+                    <div style="margin-top:0.3rem;"><strong>Atlas domains:</strong> ${esc(info.atlas)}</div>
+                    <div style="margin-top:0.3rem;"><a href="/recovery-roadmap#layer-${layer.num}">Open Layer ${layer.num} on the Recovery Roadmap page</a></div>
+                </div>
+            `;
+            card.appendChild(panel);
         }
 
         function renderPhq9SeverityDashboard() {

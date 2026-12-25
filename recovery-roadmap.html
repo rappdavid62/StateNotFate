@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recovery Roadmap (Layers 0-9) — State Not Fate</title>
+    <meta name="description" content="State Not Fate 10-Layer Recovery Roadmap, Layers 0-9. Behavioral anchors, Floor Win progression, PHQ-9 and resilience tracking, and labeled evidence notes. Education only.">
+    <meta property="og:title" content="State Not Fate — Recovery Roadmap (Layers 0-9)">
+    <meta property="og:description" content="Ten behavioral layers from Trust Building to Trust Repair, tied to Floor Wins, PHQ-9 tracking and resilience.">
+    <link rel="canonical" href="https://statenotfate.netlify.app/recovery-roadmap">
+    <link rel="apple-touch-icon" href="/favicon.svg">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .rr-crisis { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; }
+        .rr-crisis a { font-weight: 700; }
+        .rr-fence { border-left: 4px solid #8a5a12; }
+        .rr-status { margin: 0.75rem 0 0; }
+        .rr-toolbar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0 1rem; }
+        .rr-jump { appearance: none; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.06); color: inherit; border-radius: 999px; padding: 0.35rem 0.75rem; font: inherit; font-size: 0.86rem; cursor: pointer; text-decoration: none; }
+        .rr-jump[aria-current="true"] { background: #e8e8f0; color: #0a0d33; border-color: #e8e8f0; }
+        .rr-layers { display: grid; gap: 1rem; }
+        .rr-layer { border: 1px solid rgba(10, 13, 51, 0.12); border-radius: 14px; padding: 1rem 1.1rem; background: rgba(255, 255, 255, 0.03); scroll-margin-top: 5rem; }
+        .rr-layer.rr-active { border-color: #1a1a1a; box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.12); }
+        .rr-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+        .rr-num { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.75; }
+        .rr-layer h3 { margin: 0.15rem 0 0.4rem; }
+        .rr-badge { font-size: 0.72rem; font-weight: 600; border-radius: 999px; padding: 0.15rem 0.55rem; border: 1px solid rgba(10, 13, 51, 0.2); }
+        .rr-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.6rem; }
+        .rr-layer h4 { margin: 0.8rem 0 0.3rem; font-size: 0.95rem; }
+        .rr-layer ul { margin: 0.2rem 0 0.4rem 1.1rem; padding: 0; }
+        .rr-layer li { margin: 0.2rem 0; line-height: 1.5; }
+        .rr-evidence li { list-style: none; margin-left: -1.1rem; }
+        .rr-read { font-size: 0.95rem; line-height: 1.55; }
+        .rr-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        .rr-table th, .rr-table td { border-bottom: 1px solid rgba(10, 13, 51, 0.12); text-align: left; vertical-align: top; padding: 0.55rem 0.45rem; }
+        .rr-table th { font-size: 0.78rem; letter-spacing: 0.03em; text-transform: uppercase; }
+        .rr-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    </style>
+</head>
+<body>
+    <header class="public-header" data-public-site>
+        <nav class="public-nav" aria-label="Public site navigation">
+            <a class="public-brand" href="/">State Not Fate</a>
+            <div class="public-nav-links">
+                <a href="/#learn">Learn</a>
+                <a href="/#program">Start / Try the program</a>
+                <a href="/suicide-prevention">Suicide Prevention</a>
+                <a href="/depression-atlas">Depression Atlas</a>
+                <a href="/recovery-roadmap" aria-current="page">Recovery Roadmap</a>
+                <a href="/evidence">Evidence / Sources</a>
+                <a href="/essays">Essays</a>
+                <a href="/contact">Contact / Join</a>
+                <a href="/crisis">Crisis Help</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="public-page" data-public-site>
+        <p class="public-kicker">10-Layer behavioral roadmap · Layers 0-9</p>
+        <h1>Recovery Roadmap</h1>
+        <p class="public-summary rr-read">Ten layers, from Trust Building to Trust Repair. Each layer names one job, a few small anchors, and what the Progression Dashboard tracks. Action comes before motivation: the next step is sized to the day you actually have. Educational only, and adjunctive to clinical care, not a replacement for it.</p>
+
+        <section class="source-card" aria-label="Urgent support">
+            <h2>Urgent support first</h2>
+            <div class="rr-crisis">
+                <span>Immediate physical danger: call 911.</span>
+                <a href="tel:988">Call 988</a>
+                <a href="sms:988">Text 988</a>
+                <a href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer">988lifeline.org</a>
+                <a href="/crisis">Open crisis help</a>
+            </div>
+        </section>
+
+        <section class="source-card rr-fence">
+            <span class="claim-chip claim-chip-boundary">Non-scoring fence</span>
+            <h2>What this page will not do</h2>
+            <p class="rr-read">The roadmap does not diagnose, score suicide risk, or decide who qualifies for care. Layer position is a progress marker based on completed floor days. It is not a clinical stage and not a measure of worth. PHQ-9 is used only to track symptom severity over time.</p>
+            <p class="rr-status rr-read" id="rr-progress-status" role="status">Progress markers appear here when this browser has State Not Fate program data.</p>
+        </section>
+
+        <section class="source-card" aria-labelledby="rr-layers-title">
+            <h2 id="rr-layers-title">The ten layers</h2>
+            <nav class="rr-toolbar" aria-label="Jump to a layer" id="rr-jump"></nav>
+            <div class="rr-layers" id="rr-layers"></div>
+            <noscript><p>Layer details need JavaScript. The layer list: 0 Trust Building, 1 Intake &amp; Reality Map, 2 First Traction, 3 Anchor Building, 4 Startup Repair, 5 Stabilization, 6 Graded Expansion, 7 Social Reintegration, 8 Relapse &amp; Restart, 9 Trust Repair.</p></noscript>
+        </section>
+
+        <section class="source-card" aria-labelledby="rr-track-title">
+            <h2 id="rr-track-title">How progression, PHQ-9 and resilience connect</h2>
+            <div style="overflow-x:auto">
+            <table class="rr-table">
+                <thead><tr><th>Measure</th><th>What it counts</th><th>How it ties to the layers</th></tr></thead>
+                <tbody>
+                    <tr><td>Floor Wins</td><td>Days where the day's floor was completed.</td><td>Sets the active layer: 0 at 0 days, 1 at 1, 2 at 3, 3 at 5, 4 at 8, 5 at 12, 6 at 17, 7 at 23, 8 at 29, 9 at 36.</td></tr>
+                    <tr><td>PHQ-9</td><td>Symptom severity, 0 to 27, tracked over time.</td><td>Read alongside the layer, never as the layer. A falling score with steady Floor Wins is consistent with the floor holding; a rising score is a reason to check in with a clinician.</td></tr>
+                    <tr><td>Resilience rate</td><td>Share of missed days followed by a completed floor the next day.</td><td>Most relevant at Layer 8 (Relapse &amp; Restart): restart speed matters more than streaks. With no history yet, the app currently shows 100%, which means "no misses logged", not proven resilience.</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="rr-read">Thresholds match the Progression Dashboard in the program. Layer position moves with completed floor days only.</p>
+        </section>
+
+        <section class="source-card" aria-labelledby="rr-atlas-title">
+            <h2 id="rr-atlas-title">Pair it with the Depression Atlas</h2>
+            <div class="rr-pair">
+                <article>
+                    <h3>Depression Atlas: why</h3>
+                    <p class="rr-read">The <a href="/depression-atlas">Depression Atlas</a> maps how load enters and holds depression, including adverse childhood experiences upstream, across its 8-layer cause-and-effect map.</p>
+                </article>
+                <article>
+                    <h3>Recovery Roadmap: what next</h3>
+                    <p class="rr-read">This roadmap turns that picture into ordered behavioral steps. Each layer below lists the Atlas domains it draws on.</p>
+                </article>
+            </div>
+            <p><a href="/depression-atlas">Open the Depression Atlas</a> · <a href="/#screen-welcome">Open the program</a> · <a href="/evidence">Evidence and claim rules</a> · <a href="/suicide-prevention">Suicide prevention appendix</a></p>
+        </section>
+
+        <section class="source-card">
+            <h2>Sources and provenance</h2>
+            <ul class="rr-read">
+                <li>Layer numbers, titles, descriptions and Floor Win thresholds: the State Not Fate program itself (Progression Dashboard, "My Recovery Roadmap (Layers 0 - 9)").</li>
+                <li>Anchors and evidence notes: State Not Fate Recovery Roadmap v1.12 (Phases 0-4), mapped onto Layers 0-9 as project synthesis, updated with Recovery Roadmap v1.14 (December 23, 2026: peer-support calibration, vitamin D and alcohol-withdrawal boundaries, and the non-painful grounding safety fence) and the Depression Atlas relapse-durability bundle (December 24, 2026).</li>
+<li>NotebookLM mind maps and reports (Behavioral Activation foundations, the State Not Fate operating manual, and the Depression Atlas mind map) were reviewed for this update. They support the same order: intake, first traction, survival anchors, stabilization, then expansion and reintegration.</li>
+                <li>NICE NG222 (depression in adults) for care matched to severity; NICE NG225 for the rule that a tool must not calculate personal suicide risk. VA/DoD insomnia guidance for CBT-I as first-line insomnia care.</li>
+                <li>Study identifiers cited in layer notes (PMC / PMID) are listed with their claim labels. See <a href="/evidence">Evidence</a>.</li>
+            </ul>
+            <p class="text-secondary">Educational systems literacy only. Not medical advice.</p>
+        </section>
+    </main>
+
+    <script src="recovery-roadmap-data.js"></script>
+    <script>
+    (function () {
+        var data = window.SNF_ROADMAP_DETAILS;
+        var host = document.getElementById("rr-layers");
+        var jump = document.getElementById("rr-jump");
+        var status = document.getElementById("rr-progress-status");
+        if (!data || !host) return;
+
+        function readProgress() {
+            try {
+                var raw = localStorage.getItem("state_not_fate_state");
+                if (!raw) return null;
+                var st = JSON.parse(raw);
+                if (!st || !st.isOnboarded) return null;
+                var hist = Array.isArray(st.history) ? st.history : [];
+                var wins = hist.filter(function (l) { return l && l.floorCompleted; }).length;
+                var layer = 0;
+                data.thresholds.forEach(function (t) { if (wins >= t.req) layer = t.layer; });
+                if (layer === 0) layer = 1;
+                var phq = Array.isArray(st.phq9History) && st.phq9History.length ? st.phq9History[st.phq9History.length - 1] : null;
+                return { wins: wins, layer: layer, phq: phq };
+            } catch (e) { return null; }
+        }
+
+        var prog = readProgress();
+        if (prog && status) {
+            var txt = "Your local progress on this device: Layer " + prog.layer + " (" + data.layers[prog.layer].title + "), " + prog.wins + " Floor Win" + (prog.wins === 1 ? "" : "s") + ".";
+            if (prog.phq) txt += " Last PHQ-9: " + prog.phq.score + " (" + prog.phq.severity + ").";
+            else txt += " No PHQ-9 recorded yet.";
+            status.textContent = txt + " This stays in your browser.";
+        }
+
+        function el(tag, cls, text) {
+            var n = document.createElement(tag);
+            if (cls) n.className = cls;
+            if (text != null) n.textContent = text;
+            return n;
+        }
+        function list(items) {
+            var ul = document.createElement("ul");
+            items.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+            return ul;
+        }
+
+        data.layers.forEach(function (L) {
+            var j = el("a", "rr-jump", "Layer " + L.num);
+            j.href = "#layer-" + L.num;
+            j.setAttribute("aria-label", "Layer " + L.num + ": " + L.title);
+            jump.appendChild(j);
+
+            var card = el("article", "rr-layer");
+            card.id = "layer-" + L.num;
+            var head = el("div", "rr-head");
+            var left = el("div");
+            left.appendChild(el("div", "rr-num", "Layer " + L.num + " of 9"));
+            left.appendChild(el("h3", null, L.title));
+            head.appendChild(left);
+            if (prog) {
+                var b = L.num < prog.layer ? "Completed" : (L.num === prog.layer ? "Your active layer" : "Upcoming");
+                head.appendChild(el("span", "rr-badge", b));
+                if (L.num === prog.layer) { card.classList.add("rr-active"); j.setAttribute("aria-current", "true"); }
+            }
+            card.appendChild(head);
+            card.appendChild(el("p", "rr-read", L.desc));
+
+            var meta = el("div", "rr-meta");
+            meta.appendChild(el("span", "claim-chip claim-chip-framework", L.req === 0 ? "Starts at 0 Floor Wins" : "Unlocks at " + L.req + " Floor Win" + (L.req === 1 ? "" : "s")));
+            meta.appendChild(el("span", "claim-chip claim-chip-framework", "Roadmap source: " + L.phase));
+            card.appendChild(meta);
+
+            card.appendChild(el("h4", null, "Goal"));
+            card.appendChild(el("p", "rr-read", L.goal));
+            card.appendChild(el("h4", null, "Practical anchors"));
+            card.appendChild(list(L.anchors));
+            card.appendChild(el("h4", null, "Tracking: Floor Wins, PHQ-9, resilience"));
+            card.appendChild(el("p", "rr-read", L.tracking));
+            card.appendChild(el("h4", null, "Evidence notes"));
+            var ev = document.createElement("ul");
+            ev.className = "rr-evidence";
+            L.evidence.forEach(function (e) {
+                var li = document.createElement("li");
+                var chip = el("span", "claim-chip " + (e.label === "BOUNDARY" || e.label === "CLAIM NOTE" ? "claim-chip-boundary" : "claim-chip-research"), e.label);
+                li.appendChild(chip);
+                li.appendChild(document.createTextNode(" " + e.text));
+                ev.appendChild(li);
+            });
+            card.appendChild(ev);
+            card.appendChild(el("h4", null, "Atlas domains"));
+            card.appendChild(el("p", "rr-read", L.atlas));
+            host.appendChild(card);
+        });
+    })();
+    </script>
+</body>
+</html>

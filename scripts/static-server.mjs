@@ -28,6 +28,8 @@ function resolveRequestPath(url) {
   if (pathname === '/essays') return join(root, 'essays.html');
   if (pathname === '/education-reader' || pathname === '/reader') return join(root, 'education-reader.html');
   if (pathname === '/favicon.ico') return join(root, 'favicon.svg');
+  if (pathname === '/depression-atlas' || pathname === '/atlas') return join(root, 'depression-atlas.html');
+  if (pathname === '/recovery-roadmap' || pathname === '/roadmap') return join(root, 'recovery-roadmap.html');
 
   const normalized = normalize(pathname).replace(/^(\.\.[/\\])+/, '');
   return join(root, normalized);
