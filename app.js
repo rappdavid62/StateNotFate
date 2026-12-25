@@ -1764,25 +1764,29 @@ const COMPANION_QUESTION_TREE = {
             const totalFloorDays = state.history.filter(log => log.floorCompleted).length;
             
             const statsResilience = calculateResilienceRate();
-            document.getElementById("stats-resilience-rate").innerHTML = `${statsResilience}%`;
+            document.getElementById("stats-resilience-rate").textContent = formatResilienceRate(statsResilience, "—");
             document.getElementById("stats-floor-days").innerHTML = totalFloorDays;
             
             updateHopeLevel(totalFloorDays);
             calculateCurrentLayer(totalFloorDays);
         }
 
-        function calculateResilienceRate() {
-            const h = state.history;
-            if (h.length === 0) return 100;
+        function formatResilienceRate(rate, emptyLabel = "—") {
+            return rate === null || rate === undefined ? emptyLabel : `${rate}%`;
+        }
+
+        function calculateResilienceRate(historyList = state.history) {
+            const h = Array.isArray(historyList) ? historyList : [];
+            if (h.length === 0) return null;
             
             let totalMisses = 0;
             let successfulRestarts = 0;
             
             for (let i = 0; i < h.length; i++) {
-                if (h[i].missed) {
+                if (h[i] && h[i].missed) {
                     totalMisses++;
                     if (i + 1 < h.length) {
-                        if (h[i + 1].floorCompleted || h[i + 1].mvdCompleted) {
+                        if (h[i + 1] && (h[i + 1].floorCompleted || h[i + 1].mvdCompleted)) {
                             successfulRestarts++;
                         }
                     }
@@ -3221,7 +3225,7 @@ const COMPANION_QUESTION_TREE = {
 
         function generateProgressBriefing() {
             const totalFloorWins = state.history.filter(log => log.floorCompleted).length;
-            const statsResilience = calculateResilienceRate();
+            const statsResilience = formatResilienceRate(calculateResilienceRate(), "No history yet");
             const lastAssessment = state.phq9History[state.phq9History.length - 1];
             
             let markdown = `## SYSTEM STATUS REPORT & PROGRESS BRIEF\n`;
@@ -3230,7 +3234,7 @@ const COMPANION_QUESTION_TREE = {
             markdown += `- **Current Hope Level:** Level ${state.currentHopeLevel} (${state.hopeProgress}%)\n`;
             markdown += `- **Active Roadmap Stage:** Layer ${state.currentLayer} (${ROADMAP_LAYERS[state.currentLayer].title})\n`;
             markdown += `- **Cumulative Floor Wins:** ${totalFloorWins} successful MVD Days\n`;
-            markdown += `- **Calculated Resilience Rate:** ${statsResilience}% (miss-to-restart recovery factor)\n`;
+            markdown += `- **Calculated Resilience Rate:** ${statsResilience} (miss-to-restart recovery factor)\n`;
             markdown += `- **Dominant Intake Pattern:** ${state.dominantPattern}\n\n`;
             
             markdown += `### 📊 PHQ-9 Symptom Progression History\n`;
@@ -4963,7 +4967,7 @@ const COMPANION_QUESTION_TREE = {
             const resRate = calculateResilienceRate();
             let resText = 'Active: ' + (r.current || 0) + ' | Best: ' + (r.longest || 0);
             if (r.missedDays > 0) resText += ' | Restarts: ' + r.missedDays;
-            if (resRate < 100 && state.history.length > 2) resText += ' | Return rate: ' + resRate + '%';
+            if (resRate !== null && resRate < 100 && state.history.length > 2) resText += ' | Return rate: ' + resRate + '%';
             document.getElementById('polaris-resilience-info').textContent = resText;
 
             // Future Narrowing Toggle state
@@ -5729,7 +5733,7 @@ const COMPANION_QUESTION_TREE = {
             }
             
             const resRate = calculateResilienceRate();
-            if (resRateEl) resRateEl.textContent = `${resRate}%`;
+            if (resRateEl) resRateEl.textContent = formatResilienceRate(resRate, "—");
             
             // Calculate slumps / restarts
             let restarts = 0;
@@ -5835,7 +5839,7 @@ const COMPANION_QUESTION_TREE = {
         function exportAnonymizedAudit() {
             ensurePolarisState();
             
-            const resRate = calculateResilienceRate();
+            const resRate = formatResilienceRate(calculateResilienceRate(), "No history yet");
             let restarts = 0;
             const h = state.history || [];
             for (let i = 0; i < h.length - 1; i++) {
@@ -5872,7 +5876,7 @@ const COMPANION_QUESTION_TREE = {
                 narrativeList.push("- No logs registered yet. Complete daily checklist items to generate narrative proofs.");
             }
             
-            const md = `# Polaris 2.0 Recovery Audit & Co-Pilot Sync\nAnonymized progress tracker generated on ${new Date().toISOString().slice(0, 10)}.\n\n## 1. System Metrics\n- **Dominant Functional Pattern**: ${state.dominantPattern || 'Rhythm Collapse'}\n- **Current Hope Level**: Level ${state.currentHopeLevel || 1}\n- **Resilience Rating**: ${resRate}% (Restart success rate)\n- **Verified Streak Restarts**: ${restarts}\n- **Total Tracked Days**: ${totalLogs} days\n- **Low Energy / Collapse Days Managed**: ${lowEnergyLogs} days\n- **Future Narrowing**: ${state.polaris.futureNarrowingActive ? 'ACTIVE (Horizon compressed)' : 'INACTIVE'}\n- **Choice Overload Interventions**: ${state.polaris.possibilityCollapseInterventions || 0}\n- **Startup Drag Timer Count**: ${(state.polaris.startupDragHistory || []).length}\n- **Rumination Breakers Reset**: ${state.polaris.ruminationStopLossCount || 0}\n\n## 2. PHQ-9 Depressive Severity Trend\n${phqTrend}\n\n## 3. Narrative Verification Proofs\n${narrativeList.join("\n")}\n\n## 4. Substrate & Floor Configuration\n- **Morning Wake Target**: Wake on workdays by 7:30am (Circadian Lock)\n- **Active Anchors Count**: ${Math.max(3, state.userAnchors.length)} target anchors\n- **MVD Tasks**:\n  1. ${state.mvd[0]}\n  2. ${state.mvd[1]}\n  3. ${state.mvd[2]}\n\n---\n*Anonymity Statement: This report contains no personal identifiers (name, email, IP) and is formatted for copy-paste sharing into vaults (e.g., Obsidian, Grok, therapist session notebooks).*`;
+            const md = `# Polaris 2.0 Recovery Audit & Co-Pilot Sync\nAnonymized progress tracker generated on ${new Date().toISOString().slice(0, 10)}.\n\n## 1. System Metrics\n- **Dominant Functional Pattern**: ${state.dominantPattern || 'Rhythm Collapse'}\n- **Current Hope Level**: Level ${state.currentHopeLevel || 1}\n- **Resilience Rating**: ${resRate} (Restart success rate)\n- **Verified Streak Restarts**: ${restarts}\n- **Total Tracked Days**: ${totalLogs} days\n- **Low Energy / Collapse Days Managed**: ${lowEnergyLogs} days\n- **Future Narrowing**: ${state.polaris.futureNarrowingActive ? 'ACTIVE (Horizon compressed)' : 'INACTIVE'}\n- **Choice Overload Interventions**: ${state.polaris.possibilityCollapseInterventions || 0}\n- **Startup Drag Timer Count**: ${(state.polaris.startupDragHistory || []).length}\n- **Rumination Breakers Reset**: ${state.polaris.ruminationStopLossCount || 0}\n\n## 2. PHQ-9 Depressive Severity Trend\n${phqTrend}\n\n## 3. Narrative Verification Proofs\n${narrativeList.join("\n")}\n\n## 4. Substrate & Floor Configuration\n- **Morning Wake Target**: Wake on workdays by 7:30am (Circadian Lock)\n- **Active Anchors Count**: ${Math.max(3, state.userAnchors.length)} target anchors\n- **MVD Tasks**:\n  1. ${state.mvd[0]}\n  2. ${state.mvd[1]}\n  3. ${state.mvd[2]}\n\n---\n*Anonymity Statement: This report contains no personal identifiers (name, email, IP) and is formatted for copy-paste sharing into vaults (e.g., Obsidian, Grok, therapist session notebooks).*`;
 
             navigator.clipboard.writeText(md).then(() => {
                 showToast("📋 Anonymized Audit copied to clipboard successfully!", "success");
