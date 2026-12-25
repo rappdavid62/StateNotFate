@@ -69,6 +69,8 @@
       tracking: "Each completed floor day counts as a Floor Win. Layer 2 unlocks at 3 Floor Wins.",
       evidence: [
         { label: "ESTABLISHED / SYNTHESIS", text: "Behavioral Activation directly engages reward-processing networks; schedule tiny, predictable, high-completion actions (PMC11220350)." },
+        { label: "ESTABLISHED", text: "Psychomotor retardation is a core melancholic feature that raises the physical startup barrier before action (PMC3646325, PMC3830759); frame the first move as action-before-motivation—very small started actions, stopping allowed." },
+        { label: "HYPOTHESIS", text: "Reduced dorsal striatal dopamine signaling is a proposed contributor to melancholic psychomotor slowing (PMC12782176), not established fact." },
         { label: "SYNTHESIS", text: "Low energy is physiological load, not a willpower flaw; stabilize or pace before loading skills." },
         { label: "BOUNDARY", text: "Roadmap v1.14 Safety Fence 7: grounding stays non-painful. Unsupervised carotid sinus pressure, tight front-of-neck wraps, ballistic neck jerks, unscreened breath-hold straining, rubber-band snapping and skin pinching are excluded." },
       ],
@@ -106,7 +108,9 @@
       ],
       tracking: "Floor Wins toward 8. Watch whether missed starts are followed by a restart the next day.",
       evidence: [
-        { label: "SYNTHESIS", text: "Frame low-battery limits around physiological load, sleep debt, sensory or post-exertional load, and decision friction, not depleted willpower." }
+        { label: "SYNTHESIS", text: "Frame low-battery limits around physiological load, sleep debt, sensory or post-exertional load, and decision friction, not depleted willpower." },
+        { label: "ESTABLISHED", text: "Melancholic psychomotor slowing is a core motor-initiation barrier (PMC3646325, PMC3830759); pre-positioned cues support action-before-motivation with very small started actions, and stopping is allowed." },
+        { label: "HYPOTHESIS", text: "Reduced dorsal striatal dopamine is a candidate mechanism for psychomotor slowing in melancholia (PMC12782176), not established fact." }
       ],
       atlas: "BH (Behavior), FB (Feedback)"
     },
