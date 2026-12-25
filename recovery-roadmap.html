@@ -77,6 +77,7 @@
             <h2>What this page will not do</h2>
             <p class="rr-read">The roadmap does not diagnose, score suicide risk, or decide who qualifies for care. Layer position is a progress marker based on completed floor days. It is not a clinical stage and not a measure of worth. PHQ-9 is used only to track symptom severity over time.</p>
             <p class="rr-status rr-read" id="rr-progress-status" role="status">Progress markers appear here when this browser has State Not Fate program data.</p>
+            <div class="rr-status rr-read" id="rr-phq9-callout" hidden></div>
         </section>
 
         <section class="source-card" aria-labelledby="rr-layers-title">
@@ -146,9 +147,7 @@
                 if (!st || !st.isOnboarded) return null;
                 var hist = Array.isArray(st.history) ? st.history : [];
                 var wins = hist.filter(function (l) { return l && l.floorCompleted; }).length;
-                var layer = 0;
-                data.thresholds.forEach(function (t) { if (wins >= t.req) layer = t.layer; });
-                if (layer === 0) layer = 1;
+                var layer = data.getActiveLayerForFloorWins(wins);
                 var phq = Array.isArray(st.phq9History) && st.phq9History.length ? st.phq9History[st.phq9History.length - 1] : null;
                 return { wins: wins, layer: layer, phq: phq };
             } catch (e) { return null; }
@@ -156,10 +155,35 @@
 
         var prog = readProgress();
         if (prog && status) {
-            var txt = "Your local progress on this device: Layer " + prog.layer + " (" + data.layers[prog.layer].title + "), " + prog.wins + " Floor Win" + (prog.wins === 1 ? "" : "s") + ".";
-            if (prog.phq) txt += " Last PHQ-9: " + prog.phq.score + " (" + prog.phq.severity + ").";
-            else txt += " No PHQ-9 recorded yet.";
-            status.textContent = txt + " This stays in your browser.";
+            var activeLayerObj = data.layers[prog.layer];
+            var activeDomains = data.parseAtlasDomains(activeLayerObj.atlas);
+            status.textContent = "Your local progress on this device: ";
+            var layerLink = el("a", null, "Layer " + prog.layer + " (" + activeLayerObj.title + ")");
+            layerLink.href = "#layer-" + prog.layer;
+            status.appendChild(layerLink);
+            status.appendChild(document.createTextNode(", " + prog.wins + " Floor Win" + (prog.wins === 1 ? "" : "s") + "."));
+            if (activeDomains.length) {
+                status.appendChild(document.createTextNode(" Matching Atlas domains: "));
+                activeDomains.forEach(function (d, idx) {
+                    if (idx > 0) status.appendChild(document.createTextNode(" · "));
+                    var a = el("a", null, d.label);
+                    a.href = d.href;
+                    status.appendChild(a);
+                });
+                status.appendChild(document.createTextNode("."));
+            }
+            status.appendChild(document.createTextNode(" This stays in your browser."));
+
+            var phqCallout = document.getElementById("rr-phq9-callout");
+            var phqInfo = prog.phq ? data.getPhq9BandRecommendation(prog.phq.score) : null;
+            if (phqCallout && phqInfo) {
+                phqCallout.hidden = false;
+                phqCallout.textContent = "Last PHQ-9 severity band: " + phqInfo.score + " (" + phqInfo.band + "). Educational layer match: ";
+                var recLink = el("a", null, "Layer " + phqInfo.recommendedLayer + " (" + phqInfo.layerTitle + ")");
+                recLink.href = "#layer-" + phqInfo.recommendedLayer;
+                phqCallout.appendChild(recLink);
+                phqCallout.appendChild(document.createTextNode(". " + phqInfo.note));
+            }
         }
 
         function el(tag, cls, text) {
@@ -219,6 +243,16 @@
             card.appendChild(ev);
             card.appendChild(el("h4", null, "Atlas domains"));
             card.appendChild(el("p", "rr-read", L.atlas));
+            var atlasLinks = data.parseAtlasDomains(L.atlas);
+            if (atlasLinks.length) {
+                var atlasRow = el("div", "rr-meta");
+                atlasLinks.forEach(function (d) {
+                    var link = el("a", "rr-jump", "Atlas: " + d.label);
+                    link.href = d.href;
+                    atlasRow.appendChild(link);
+                });
+                card.appendChild(atlasRow);
+            }
             host.appendChild(card);
         });
     })();

@@ -226,6 +226,7 @@
             <p class="text-secondary">Exchange note: A2A-20261021-DEPRESSION-ATLAS-V1, updated on the live site as v1.3 with the ACE upstream layer. Educational systems literacy only.</p>
         </section>
     </main>
+    <script src="recovery-roadmap-data.js"></script>
     <script>
     (function () {
         var LAYERS = [
@@ -383,6 +384,15 @@
         NODES.forEach(function (n) { byId[n.id] = n; });
         var layer = "ALL";
         var current = "up-dose";
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var qLayer = (params.get("layer") || "").toUpperCase();
+            if (LAYERS.some(function (pair) { return pair[0] === qLayer; })) {
+                layer = qLayer;
+                var firstMatch = NODES.find(function (n) { return n.layer === qLayer; });
+                if (firstMatch) current = firstMatch.id;
+            }
+        } catch (e) {}
         var battery = "low";
         var layerEl = document.getElementById("layer-filter");
         var listEl = document.getElementById("node-list");
@@ -432,6 +442,15 @@
                 listEl.appendChild(b);
             });
         }
+        function roadmapLinks(layerCode) {
+            var api = window.SNF_ROADMAP_DETAILS;
+            if (!api || typeof api.getRoadmapLayersForAtlasCode !== "function") return "<p class='atlas-edge'>See <a href='/recovery-roadmap'>Recovery Roadmap</a>.</p>";
+            var matches = api.getRoadmapLayersForAtlasCode(layerCode);
+            if (!matches.length) return "<p class='atlas-edge'>See <a href='/recovery-roadmap'>Recovery Roadmap</a>.</p>";
+            return "<div class='atlas-pills'>" + matches.map(function (m) {
+                return "<a class='atlas-pill' href='" + m.href + "'>Layer " + m.num + ": " + m.title + "</a>";
+            }).join("") + "</div>";
+        }
         function renderInspector() {
             var n = byId[current];
             inspector.innerHTML =
@@ -440,6 +459,7 @@
                 "<h3>Mechanism</h3><p class='atlas-read'>" + n.mechanism + "</p>" +
                 "<h3>State, not fate</h3><p class='atlas-read'>" + n.reframe + "</p>" +
                 "<h3>Lever at this battery (" + battery + ")</h3><p class='atlas-read'>" + n.lever[battery] + "</p>" +
+                "<h3>Matching Recovery Roadmap layers</h3>" + roadmapLinks(n.layer) +
                 "<h3>Upstream</h3>" + links(n.up) +
                 "<h3>Downstream</h3>" + links(n.down) +
                 "<p class='text-secondary'>Source note: " + n.source + "</p>";

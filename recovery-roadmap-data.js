@@ -227,5 +227,107 @@
     { layer: 5, req: 12 }, { layer: 6, req: 17 }, { layer: 7, req: 23 }, { layer: 8, req: 29 }, { layer: 9, req: 36 }
   ];
 
-  root.SNF_ROADMAP_DETAILS = { layers: LAYERS, thresholds: THRESHOLDS, source: "app.js ROADMAP_LAYERS + State_Not_Fate_Recovery_Roadmap_v1_12.md + v1_14.md + Depression Atlas DCE-16 bundle 2026-12-24" };
+  var ATLAS_DOMAINS = {
+    UP: { code: "UP", label: "1 · Upstream (ACE & load)", href: "/depression-atlas?layer=UP#map" },
+    SL: { code: "SL", label: "2 · Sleep & circadian", href: "/depression-atlas?layer=SL#map" },
+    IM: { code: "IM", label: "3 · Immediate state", href: "/depression-atlas?layer=IM#map" },
+    BH: { code: "BH", label: "4 · Behavior", href: "/depression-atlas?layer=BH#map" },
+    LF: { code: "LF", label: "5 · Life functioning", href: "/depression-atlas?layer=LF#map" },
+    FB: { code: "FB", label: "6 · Feedback loops", href: "/depression-atlas?layer=FB#map" },
+    DIF: { code: "DIF", label: "7 · Differentials & mimics", href: "/depression-atlas?layer=DIF#map" },
+    INT: { code: "INT", label: "8 · Levers & care systems", href: "/depression-atlas?layer=INT#map" }
+  };
+
+  function parseAtlasDomains(atlasText) {
+    var text = String(atlasText || "");
+    var found = [];
+    var seen = {};
+    var re = /\b(UP|SL|IM|BH|LF|FB|DIF|INT)\b/g;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      var code = m[1];
+      if (!seen[code] && ATLAS_DOMAINS[code]) {
+        seen[code] = true;
+        found.push(ATLAS_DOMAINS[code]);
+      }
+    }
+    if (/\bACE\b/.test(text) && !seen.UP && ATLAS_DOMAINS.UP) {
+      seen.UP = true;
+      found.push(ATLAS_DOMAINS.UP);
+    }
+    return found;
+  }
+
+  function getActiveLayerForFloorWins(floorWins) {
+    var wins = Number(floorWins);
+    if (!Number.isFinite(wins) || wins < 0) wins = 0;
+    var active = 0;
+    for (var i = 0; i < THRESHOLDS.length; i++) {
+      if (wins >= THRESHOLDS[i].req) active = THRESHOLDS[i].layer;
+    }
+    return active;
+  }
+
+  function getPhq9BandRecommendation(score) {
+    if (score === null || score === undefined || score === "") return null;
+    var n = Number(score);
+    if (!Number.isFinite(n) || n < 0 || n > 27) return null;
+    var band, layer;
+    if (n <= 4) {
+      band = "Minimal (0-4)";
+      layer = 9;
+    } else if (n <= 9) {
+      band = "Mild (5-9)";
+      layer = 6;
+    } else if (n <= 14) {
+      band = "Moderate (10-14)";
+      layer = 4;
+    } else if (n <= 19) {
+      band = "Moderately severe (15-19)";
+      layer = 2;
+    } else {
+      band = "Severe (20-27)";
+      layer = 1;
+    }
+    var targetLayer = LAYERS[layer];
+    return {
+      score: n,
+      band: band,
+      recommendedLayer: layer,
+      layerTitle: targetLayer ? targetLayer.title : "",
+      href: "/recovery-roadmap#layer-" + layer,
+      note: "Education only: PHQ-9 tracks symptom severity over time, never diagnosis and never suicide risk."
+    };
+  }
+
+  function getRoadmapLayersForAtlasCode(code) {
+    var upper = String(code || "").toUpperCase();
+    var matches = [];
+    for (var i = 0; i < LAYERS.length; i++) {
+      var domains = parseAtlasDomains(LAYERS[i].atlas);
+      for (var j = 0; j < domains.length; j++) {
+        if (domains[j].code === upper) {
+          matches.push({
+            num: LAYERS[i].num,
+            title: LAYERS[i].title,
+            req: LAYERS[i].req,
+            href: "/recovery-roadmap#layer-" + LAYERS[i].num
+          });
+          break;
+        }
+      }
+    }
+    return matches;
+  }
+
+  root.SNF_ROADMAP_DETAILS = {
+    layers: LAYERS,
+    thresholds: THRESHOLDS,
+    atlasDomains: ATLAS_DOMAINS,
+    parseAtlasDomains: parseAtlasDomains,
+    getActiveLayerForFloorWins: getActiveLayerForFloorWins,
+    getPhq9BandRecommendation: getPhq9BandRecommendation,
+    getRoadmapLayersForAtlasCode: getRoadmapLayersForAtlasCode,
+    source: "app.js ROADMAP_LAYERS + State_Not_Fate_Recovery_Roadmap_v1_12.md + v1_14.md + Depression Atlas DCE-16 bundle 2026-12-24"
+  };
 })(typeof window !== "undefined" ? window : globalThis);
